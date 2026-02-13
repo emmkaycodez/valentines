@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <title>Words For Me</title>
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(#ff9a9e, #fad0c4);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .card {
+            width: 400px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 400px;
+        }
+
+        #contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        #contact-form :focus-within {
+            outline: none !important;
+            border: 2px solid #ff4d6d;
+            box-shadow: 0 0 8px #ff4d6d;
+        }
+
+        .email-input {
+            box-sizing: border-box;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ff9a9e;
+        }
+
+        textarea {
+            box-sizing: border-box;
+            padding: 10px;
+            font-family: Arial;
+            height: 100px;
+            border-radius: 20px;
+            border: 1px solid #ff9a9e;
+            outline: none;
+        }
+
+        .btn {
+            padding: 15px;
+            border-radius: 16px;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+        }
+
+        .btn:hover {
+            cursor: pointer;
+            background-image: linear-gradient(45deg, #e6003b, #ff6680);
+        }
+
+        .note {
+            margin-top: 20px;
+            font-size: 11px;
+            background: #fad0c4;
+            padding: 5px;
+            border-radius: 10px;
+            width: fit-content;
+            justify-self: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <form id="contact-form">
+        <input class="email-input" type="email" name="user_mail" placeholder="Your email" required>
+        <textarea name="message" placeholder="Any words for Mr Mahnzz?"></textarea>
+        <button class="btn" type="submit">Send &#128536;</button>
+    </form>
+    <div class="note">
+        <strong>⚠️Please wait for the popup message after clicking send.</strong>
+    </div>
+    </div>
+    <script>
+        (function(){
+            emailjs.init("VE7wwXAFp7axCFczd");
+        })();
+
+        document.getElementById("contact-form").addEventListener("submit", function(e){
+            e.preventDefault();
+
+            const serviceID = "Yakari@2025"
+            const templateID_YOU = "template_8l6079g"
+            const templateID_AUTOREPLY = "template_kt2mg2j"
+
+            const email = this.querySelector("[name='user_mail']").value;
+
+            //Send the message to my inbox
+
+            emailjs.sendForm(serviceID, templateID_YOU, this)
+            .then(() => {
+
+                //Send auto-reply to sender
+
+                emailjs.send(serviceID, templateID_AUTOREPLY, {
+                    user_mail: this.user_mail.value,
+                }).then(() => {
+                    alert("I have received your message baby😉. Please check your email, I also have a message for you💕.");
+                    window.location.href = "happy-v.html";
+                }, () => {
+                    alert("Message sent, but auto-reply failed. Please contact Mr Mahnzz!");
+                });
+
+            }, () => {
+                alert("Failed to send your message. Please contact Mr Mahnzz!");
+            });
+
+        });
+    </script>
+</body>
+</html>

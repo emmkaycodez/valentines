@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Question</title>
+    <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.11/dist/dotlottie-wc.js" type="module"></script>
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(#ff9a9e, #fad0c4);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .card {
+            width: 400px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 400px;
+        }
+
+        .lottie {
+            display: block;
+            justify-items: center;
+        }
+
+        h1 {
+            margin-bottom: 50px;
+        }
+
+        a {
+            
+            border: none;
+            margin: 10px;
+            font-size: 16px;
+            text-decoration: none;
+        }
+
+        .yes {
+            padding: 24px 32px;
+            border-radius: 16px;
+            background: #ff4d6d;
+            color: white;
+        }
+
+        .yes:hover {
+            background-image: linear-gradient(45deg, #e6003b, #ff6680);
+        }
+
+        .no {
+            padding: 8px 15px;
+            border-radius: 10px;
+            background: #070000;
+            color: white;
+            position: relative;
+        }
+
+        .no:hover {
+            background-image: linear-gradient(135deg, #111111, #555555);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="lottie">
+            <dotlottie-wc src="https://lottie.host/a7db3add-5412-42e0-9ea0-b1e230911ce9/JC5JcV7UPa.lottie" style="width: 180px;height: 180px" autoplay loop></dotlottie-wc>
+        </div>
+        <h1>Thandie,<br>Will you be my Valentine? &#128150;</h1>
+        <a class="yes" href="yes.html">Yes</a>
+        <a class="no" href="no.html">No</a>
+    </div>
+
+    <script>
+        function move(btn) {
+            btn.style.left = Math.random() * 80 + "%";
+            btn.style.top = Math.random() * 80 + "%";
+        }
+    </script>
+</body>
+</html>
